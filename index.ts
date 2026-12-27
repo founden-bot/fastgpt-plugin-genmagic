@@ -154,7 +154,7 @@ const createVideoInputSchema = defineInputSchema({
     type: z.string().optional(),
     title: { en: "Model", "zh-CN": "模型" },
     description: {
-      en: "GenMagic video model ID (default: google/veo-3.1-lite). Also supports alibaba/wan-3.0, bytedance-seed/seedance-2.6, meta/muse-video-2, alibaba/happywan.",
+      en: "GenMagic video model ID (default: google/veo-3.1-lite). Also supports alibaba/wan-3.0, bytedance/seedance-2.6, meta/muse-video-2, alibaba/happywan.",
       "zh-CN": "GenMagic 视频模型 ID（默认 google/veo-3.1-lite），也支持 Wan 3.0、Seedance 2.6、Muse Video 2、HappyWan 等。",
     },
     isToolParam: true,
