@@ -11,7 +11,7 @@ Generate AI images, videos, and full music tracks inside [FastGPT](https://tryfa
 
 ## Setup
 
-1. Create an account and API key at [genmagic.co/get-api-key](https://genmagic.co/get-api-key) ($0.50 free starter credit after email verification; top-ups from $5 never expire).
+1. Create an account and API key at [genmagic.co/get-api-key](https://genmagic.co/get-api-key) ($0.50 free starter credit after email verification; top-ups from $5 are valid for 12 months).
 2. Paste your API key into the **GenMagic API Key** field in FastGPT plugin settings.
 
 ## Development
