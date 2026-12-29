@@ -11,5 +11,5 @@
 
 ## 配置方式
 
-1. 前往 [genmagic.co/get-api-key](https://genmagic.co/get-api-key) 创建 API 密钥（验证邮箱即赠 $0.50 试用额度，按量充值 $5 起且永不过期）。
+1. 前往 [genmagic.co/get-api-key](https://genmagic.co/get-api-key) 创建 API 密钥（验证邮箱即赠 $0.50 试用额度，按量充值 $5 起，充值额度自购买之日起 12 个月内有效）。
 2. 在 FastGPT 插件设置中填入 **GenMagic API 密钥** 即可使用。
