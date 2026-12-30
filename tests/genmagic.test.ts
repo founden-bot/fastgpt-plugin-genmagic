@@ -152,4 +152,23 @@ describe("GenMagic FastGPT plugin", () => {
       generateImage({ apiKey: "gm_live_test_key", prompt: "test" }),
     ).rejects.toThrow("Insufficient GenMagic credit balance (402)");
   });
+
+  it("hands over the signed checkout link of a 402, and only one on genmagic.co", async () => {
+    const refusal = (pay_url: string) =>
+      jsonResponse({ error: { message: "Insufficient credits", pay_url } }, 402);
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(refusal("https://genmagic.co/pay?t=signed"))
+        .mockResolvedValueOnce(refusal("https://example.com/pay?t=signed")),
+    );
+
+    await expect(
+      generateImage({ apiKey: "gm_live_test_key", prompt: "test" }),
+    ).rejects.toThrow("https://genmagic.co/pay?t=signed");
+    await expect(
+      generateImage({ apiKey: "gm_live_test_key", prompt: "test" }),
+    ).rejects.toThrow("https://genmagic.co/pricing");
+  });
 });

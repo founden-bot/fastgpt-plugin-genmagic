@@ -33,6 +33,15 @@ function extractErrorMessage(data: unknown): string | undefined {
   return undefined;
 }
 
+/** The checkout link GenMagic signs for this account when a request costs more than its balance. Only our own page. */
+function extractPayUrl(data: unknown): string | undefined {
+  const err = data && typeof data === "object" ? (data as Record<string, unknown>).error : undefined;
+  const value = err && typeof err === "object" ? (err as Record<string, unknown>).pay_url : undefined;
+  if (typeof value !== "string" || !URL.canParse(value)) return undefined;
+  const url = new URL(value);
+  return url.origin === new URL(GENMAGIC_API_BASE).origin && url.pathname === "/pay" ? url.href : undefined;
+}
+
 export function checkApiKey(apiKey: unknown): string {
   const key = typeof apiKey === "string" ? apiKey.trim() : "";
   if (!/^[\x21-\x7e]+$/.test(key)) {
@@ -43,7 +52,12 @@ export function checkApiKey(apiKey: unknown): string {
   return key;
 }
 
-function buildStatusError(status: number, detail: string): Error {
+function buildStatusError(status: number, detail: string, payUrl?: string): Error {
+  if (status === 402 && payUrl) {
+    return new Error(
+      `Insufficient GenMagic credit balance (402). Nothing was made or charged. Add credit from $5, no sign-in needed: ${payUrl}`,
+    );
+  }
   const known = STATUS_MESSAGES[status];
   if (known) return new Error(known);
   if (status >= 500) {
@@ -94,7 +108,7 @@ export async function genmagicJsonRequest<T>({
       .split(key)
       .join("[redacted]")
       .slice(0, 300);
-    throw buildStatusError(response.status, detail);
+    throw buildStatusError(response.status, detail, extractPayUrl(data));
   }
 
   return { data: (data ?? {}) as T, headers: response.headers };
@@ -140,7 +154,7 @@ export async function genmagicMediaRequest({
       .split(key)
       .join("[redacted]")
       .slice(0, 300);
-    throw buildStatusError(response.status, detail);
+    throw buildStatusError(response.status, detail, extractPayUrl(data));
   }
 
   const buffer = await response.arrayBuffer();
